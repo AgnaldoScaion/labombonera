@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreamento de Resíduos - Toyota</title>
+    <!-- Favicon com a logo -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/5x1y8X3w/thumbnail-rataopretoebranco.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 120px;
+        }
+
+        /* Navbar Enhanced Liquid Glass */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px;
+        }
+        .navbar-container {
+            background: linear-gradient(135deg,
+                rgba(255,255,255,0.25) 0%,
+                rgba(255,255,255,0.15) 25%,
+                rgba(240,248,255,0.2) 50%,
+                rgba(230,245,255,0.18) 75%,
+                rgba(255,255,255,0.22) 100%);
+            backdrop-filter: blur(20px) saturate(200%);
+            -webkit-backdrop-filter: blur(20px) saturate(200%);
+            border-radius: 24px;
+            padding: 15px 40px;
+            box-shadow:
+                0 8px 32px rgba(31, 38, 135, 0.12),
+                0 1px 0 rgba(255, 255, 255, 0.8) inset,
+                0 -1px 0 rgba(255, 255, 255, 0.3) inset;
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 999px;
+            margin: 0 auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(255,255,255,0.15) 25%,
+                rgba(255,255,255,0.3) 50%,
+                rgba(255,255,255,0.15) 75%,
+                transparent 100%);
+            animation: liquidShine 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .navbar-container::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle,
+                rgba(255,255,255,0.15) 0%,
+                rgba(240,248,255,0.1) 30%,
+                transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: liquidPulse 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(30px);
+        }
+        @keyframes liquidShine {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(50%);
+            }
+        }
+        @keyframes liquidPulse {
+            0%, 100% {
+                opacity: 0.4;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+        .navbar-container:hover {
+            background: linear-gradient(135deg,
+                rgba(255,255,255,0.35) 0%,
+                rgba(255,255,255,0.25) 25%,
+                rgba(240,248,255,0.3) 50%,
+                rgba(230,245,255,0.28) 75%,
+                rgba(255,255,255,0.32) 100%);
+            box-shadow:
+                0 12px 40px rgba(31, 38, 135, 0.18),
+                0 1px 0 rgba(255, 255, 255, 0.9) inset,
+                0 -1px 0 rgba(255, 255, 255, 0.4) inset;
+            transform: translateY(-2px);
+        }
+
+        .navbar-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            z-index: 2;
+            position: relative;
+        }
+
+        .navbar-logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: 12px;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .navbar-item {
+            position: relative;
+        }
+
+        .navbar-link {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-link:hover {
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+            color: #0f172a;
+        }
+
+        .navbar-button {
+            background: none;
+            color: #1e293b;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-button:hover {
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+            color: #0f172a;
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .navbar-toggle span {
+            display: block;
+            width: 22px;
+            height: 2.5px;
+            background: #0f172a;
+            margin: 4px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .liquid-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                rgba(230, 245, 255, 0.2) 30%, 
+                rgba(200, 230, 255, 0.1) 60%, 
+                transparent 80%);
+            filter: blur(60px);
+            animation: floatOrb 12s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .liquid-orb:nth-child(1) {
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .liquid-orb:nth-child(2) {
+            top: -150px;
+            right: -150px;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, -20px) scale(1.1) rotate(90deg);
+            }
+            50% {
+                transform: translate(-15px, 15px) scale(0.9) rotate(180deg);
+            }
+            75% {
+                transform: translate(25px, 10px) scale(1.05) rotate(270deg);
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .order-number {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .order-number span {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .estimated-delivery {
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stepper-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .stepper-step {
+            display: flex;
+            margin-bottom: 48px;
+            position: relative;
+            opacity: 0;
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        .stepper-step:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stepper-step:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stepper-step:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stepper-step:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .stepper-step:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .stepper-step:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .stepper-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .stepper-line {
+            position: absolute;
+            left: 23px;
+            top: 48px;
+            bottom: -48px;
+            width: 3px;
+            background: #e2e8f0;
+            z-index: 1;
+            transition: background 0.6s ease;
+        }
+
+        .stepper-step:last-child .stepper-line {
+            display: none;
+        }
+
+        .stepper-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            z-index: 2;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+        }
+
+        .stepper-completed .stepper-circle {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: white;
+            transform: scale(1);
+            animation: pulse 1s ease-in-out;
+        }
+
+        .stepper-completed .stepper-line {
+            background: linear-gradient(to bottom, #0f172a 0%, #e2e8f0 100%);
+        }
+
+        .stepper-active .stepper-circle {
+            border: 3px solid #0f172a;
+            color: #0f172a;
+            background: white;
+            box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.1);
+            animation: activeGlow 2s ease-in-out infinite;
+        }
+
+        .stepper-pending .stepper-circle {
+            border: 2px solid #e2e8f0;
+            color: #94a3b8;
+            background: #f8fafc;
+        }
+
+        .stepper-content {
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .stepper-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .stepper-completed .stepper-title {
+            color: #0f172a;
+        }
+
+        .stepper-active .stepper-title {
+            color: #0f172a;
+        }
+
+        .stepper-pending .stepper-title {
+            color: #94a3b8;
+        }
+
+        .stepper-status {
+            font-size: 13px;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-top: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .stepper-completed .stepper-status {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .stepper-active .stepper-status {
+            background: #dbeafe;
+            color: #1d4ed8;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        .stepper-pending .stepper-status {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .stepper-time {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stepper-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .stepper-active .stepper-description {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .current-status {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 32px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+        }
+
+        .current-status-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .current-status-message {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .stepper-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .stepper-button {
+            padding: 14px 28px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex: 1;
+            justify-content: center;
+            min-width: 140px;
+        }
+
+        .stepper-button:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stepper-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stepper-button-primary {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: white;
+            border-color: #0f172a;
+        }
+
+        .stepper-button-primary:hover {
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+        }
+
+        .graph-section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 32px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .graph-section h2 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .parts-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .part-button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+            transition: all 0.3s ease;
+        }
+
+        .part-button:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes activeGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(15, 23, 42, 0.15);
+            }
+        }
+
+        @keyframes statusPulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 16px;
+                padding-top: 100px;
+            }
+
+            .navbar {
+                padding: 10px;
+            }
+
+            .navbar-container {
+                padding: 16px 22px;
+                border-radius: 20px;
+            }
+
+            .navbar-logo {
+                font-size: 20px;
+            }
+
+            .navbar-logo img {
+                width: 28px;
+                height: 28px;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .navbar-menu {
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%) translateY(-20px);
+                width: 90%;
+                background: linear-gradient(135deg, 
+                    rgba(255,255,255,0.25) 0%, 
+                    rgba(255,255,255,0.15) 25%, 
+                    rgba(240,248,255,0.2) 50%, 
+                    rgba(230,245,255,0.18) 75%, 
+                    rgba(255,255,255,0.22) 100%);
+                backdrop-filter: blur(20px) saturate(200%);
+                -webkit-backdrop-filter: blur(20px) saturate(200%);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 
+                    0 8px 32px rgba(31, 38, 135, 0.12),
+                    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+                    0 -1px 0 rgba(255, 255, 255, 0.3) inset;
+                border: 1px solid rgba(255,255,255,0.4);
+                opacity: 0;
+                pointer-events: none;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                gap: 8px;
+            }
+
+            .navbar-menu.active {
+                opacity: 1;
+                pointer-events: all;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .navbar-item {
+                width: 100%;
+            }
+
+            .navbar-link {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .navbar-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .navbar-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+
+            .navbar-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .navbar-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+
+            .header {
+                padding: 24px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .stepper-box {
+                padding: 28px 20px;
+            }
+
+            .stepper-step {
+                margin-bottom: 40px;
+            }
+
+            .stepper-circle {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .stepper-line {
+                left: 21px;
+                top: 44px;
+                bottom: -40px;
+            }
+
+            .stepper-title {
+                font-size: 16px;
+            }
+
+            .stepper-controls {
+                flex-direction: column;
+            }
+
+            .stepper-button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stepper-box {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+    <!-- Chart.js CDN for interactive graph -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Navbar Clean and Thicker -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="liquid-orb"></div>
+            <div class="liquid-orb"></div>
+
+            <div class="navbar-logo">
+                <img src="https://i.ibb.co/5x1y8X3w/thumbnail-rataopretoebranco.png" alt="Toyota Logo">
+            </div>
+
+            <button class="navbar-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link">
+                        🏠 Dashboard
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link">
+                        📦 Remessas
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link">
+                        📊 Relatórios
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="#" class="navbar-link">
+                        💬 Suporte
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <button class="navbar-button">
+                        👤 Minha Conta
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>♻️ Rastreamento de Resíduos</h1>
+            <div class="header-info">
+                <div class="order-number">
+                    Nº da Remessa: <span>#TOY2025-1234</span>
+                </div>
+                <div class="estimated-delivery">
+                    Reaproveitamento Previsto: 85%
+                </div>
+            </div>
+        </div>
+
+        <div class="stepper-box">
+            <div class="stepper-step stepper-completed">
+                <div class="stepper-circle">
+                    <svg viewBox="0 0 16 16" fill="currentColor" height="20" width="20">
+                        <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"></path>
+                    </svg>
+                </div>
+                <div class="stepper-line"></div>
+                <div class="stepper-content">
+                    <div class="stepper-title">Resíduos Coletados</div>
+                    <div class="stepper-status">Concluído</div>
+                    <div class="stepper-time">
+                        <span>📅</span> 10 de Outubro, 09:24
+                    </div>
+                    <div class="stepper-description">
+                        Resíduos de plásticos e cavacos de alumínio coletados na produção.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-step stepper-completed">
+                <div class="stepper-circle">
+                    <svg viewBox="0 0 16 16" fill="currentColor" height="20" width="20">
+                        <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"></path>
+                    </svg>
+                </div>
+                <div class="stepper-line"></div>
+                <div class="stepper-content">
+                    <div class="stepper-title">Classificação</div>
+                    <div class="stepper-status">Concluído</div>
+                    <div class="stepper-time">
+                        <span>📅</span> 10 de Outubro, 09:28
+                    </div>
+                    <div class="stepper-description">
+                        Materiais separados: 500kg de plásticos e 300kg de cavacos de alumínio.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-step stepper-completed">
+                <div class="stepper-circle">
+                    <svg viewBox="0 0 16 16" fill="currentColor" height="20" width="20">
+                        <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"></path>
+                    </svg>
+                </div>
+                <div class="stepper-line"></div>
+                <div class="stepper-content">
+                    <div class="stepper-title">Preparação para Envio</div>
+                    <div class="stepper-status">Concluído</div>
+                    <div class="stepper-time">
+                        <span>📅</span> 10 de Outubro, 14:15
+                    </div>
+                    <div class="stepper-description">
+                        Materiais embalados e prontos para envio a empresas terceiras.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-step stepper-active">
+                <div class="stepper-circle">4</div>
+                <div class="stepper-line"></div>
+                <div class="stepper-content">
+                    <div class="stepper-title">Enviado para Terceiro</div>
+                    <div class="stepper-status">Em Progresso</div>
+                    <div class="stepper-time">
+                        <span>📅</span> 11 de Outubro, 08:42
+                    </div>
+                    <div class="stepper-description">
+                        Remessa em trânsito para transformação em matéria-prima.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-step stepper-pending">
+                <div class="stepper-circle">5</div>
+                <div class="stepper-line"></div>
+                <div class="stepper-content">
+                    <div class="stepper-title">Processamento</div>
+                    <div class="stepper-status">Pendente</div>
+                    <div class="stepper-time">
+                        <span>📅</span> Previsto: 14 de Outubro
+                    </div>
+                    <div class="stepper-description">
+                        Materiais sendo transformados em matéria-prima reutilizável.
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-step stepper-pending">
+                <div class="stepper-circle">6</div>
+                <div class="stepper-content">
+                    <div class="stepper-title">Reaproveitamento</div>
+                    <div class="stepper-status">Pendente</div>
+                    <div class="stepper-time">
+                        <span>📅</span> Previsto: 15 de Outubro
+                    </div>
+                    <div class="stepper-description">
+                        Matéria-prima pronta para produção de novas peças. Opções disponíveis:
+                        <div class="parts-options">
+                            <button class="part-button">Parachoques</button>
+                            <button class="part-button">Painéis Internos</button>
+                            <button class="part-button">Componentes de Motor</button>
+                            <button class="part-button">Acessórios Automotivos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="current-status">
+                <div class="current-status-title">Status Atual</div>
+                <div class="current-status-message" id="currentStatusMessage">
+                    🚛 Remessa enviada para terceiro
+                </div>
+            </div>
+
+            <div class="stepper-controls">
+                <button class="stepper-button" id="prevBtn" onclick="previousStep()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"></path>
+                    </svg>
+                    Anterior
+                </button>
+                <button class="stepper-button stepper-button-primary" id="nextBtn" onclick="nextStep()">
+                    Próximo
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Graph Section -->
+        <div class="graph-section">
+            <h2>📈 Gráfico de Reaproveitamento</h2>
+            <canvas id="reuseChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 4;
+        const totalSteps = 6;
+
+        const statusMessages = [
+            '✅ Resíduos coletados com sucesso',
+            '🔍 Classificação concluída',
+            '📦 Preparação para envio concluída',
+            '🚛 Remessa enviada para terceiro',
+            '🛠️ Processamento em andamento',
+            '♻️ Reaproveitamento concluído!'
+        ];
+
+        function updateUI() {
+            const steps = document.querySelectorAll('.stepper-step');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const statusMessage = document.getElementById('currentStatusMessage');
+
+            steps.forEach((step, index) => {
+                const stepNumber = index + 1;
+                const circle = step.querySelector('.stepper-circle');
+
+                step.classList.remove('stepper-completed', 'stepper-active', 'stepper-pending');
+
+                if (stepNumber < currentStep) {
+                    step.classList.add('stepper-completed');
+                    if (!circle.querySelector('svg')) {
+                        circle.innerHTML = `
+                            <svg viewBox="0 0 16 16" fill="currentColor" height="20" width="20">
+                                <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"></path>
+                            </svg>
+                        `;
+                    }
+                } else if (stepNumber === currentStep) {
+                    step.classList.add('stepper-active');
+                    circle.textContent = stepNumber;
+                } else {
+                    step.classList.add('stepper-pending');
+                    circle.textContent = stepNumber;
+                }
+            });
+
+            statusMessage.textContent = statusMessages[currentStep - 1];
+
+            prevBtn.disabled = currentStep === 1;
+            nextBtn.disabled = currentStep === totalSteps;
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('navbarMenu');
+            const toggle = document.querySelector('.navbar-toggle');
+            menu.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('navbarMenu');
+            const toggle = document.querySelector('.navbar-toggle');
+            const navbar = document.querySelector('.navbar-container');
+
+            if (!navbar.contains(e.target) && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+                toggle.classList.remove('active');
+            }
+        });
+
+        updateUI();
+
+        setInterval(() => {
+            const activeCircle = document.querySelector('.stepper-active .stepper-circle');
+            if (activeCircle) {
+                activeCircle.style.transform = 'scale(1.08)';
+                setTimeout(() => {
+                    activeCircle.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }, 3000);
+
+        // Interactive Graph with Chart.js
+        const ctx = document.getElementById('reuseChart').getContext('2d');
+        const reuseChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Plásticos', 'Cavacos de Alumínio'],
+                datasets: [{
+                    label: 'Total Enviado (kg)',
+                    data: [800, 500],
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'Reaproveitado (kg)',
+                    data: [680, 425],
+                    backgroundColor: 'rgba(153, 102, 255, 0.6)',
+                    borderColor: 'rgba(153, 102, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.dataset.label}: ${context.raw} kg`;
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutBounce'
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
